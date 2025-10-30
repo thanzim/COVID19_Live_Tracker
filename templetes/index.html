@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦠 COVID-19 Live Tracker Dashboard</title>
+    <!-- Link to your CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>🦠 COVID-19 Live Tracker Dashboard</h1>
+    <p>Data Source: <strong>disease.sh</strong> – Updated in Real Time</p>
+
+    <!-- Optional dropdown for future country selection -->
+    <select id="countrySelect">
+        <option value="global">🌍 Global</option>
+        <!-- More countries can be added dynamically later -->
+    </select>
+
+    {% if data %}
+    <div class="dashboard">
+        <div class="card cases">
+            <h3>Total Cases</h3>
+            <p>{{ "{:,}".format(data.cases) }}</p>
+        </div>
+        <div class="card deaths">
+            <h3>Total Deaths</h3>
+            <p>{{ "{:,}".format(data.deaths) }}</p>
+        </div>
+        <div class="card recovered">
+            <h3>Total Recovered</h3>
+            <p>{{ "{:,}".format(data.recovered) }}</p>
+        </div>
+        <div class="card">
+            <h3>Active Cases</h3>
+            <p>{{ "{:,}".format(data.active) }}</p>
+        </div>
+        <div class="card">
+            <h3>Tests Conducted</h3>
+            <p>{{ "{:,}".format(data.tests) }}</p>
+        </div>
+        <div class="card">
+            <h3>Affected Countries</h3>
+            <p>{{ "{:,}".format(data.affectedCountries) }}</p>
+        </div>
+    </div>
+    {% else %}
+    <p style="color:red; margin-top: 30px;">⚠️ Error fetching data. Please try again later.</p>
+    {% endif %}
+
+    <footer>
+        <p>Developed by <strong>Thanzim</strong> | Data Source: <a href="https://disease.sh/" target="_blank">disease.sh API</a></p>
+    </footer>
+</body>
+</html>
